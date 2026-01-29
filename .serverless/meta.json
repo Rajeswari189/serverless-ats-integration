@@ -1,0 +1,94 @@
+{
+  "C:\\Users\\Admin\\ats_integration\\serverless.yml": {
+    "versionFramework": "4.31.2",
+    "servicePath": "C:\\Users\\Admin\\ats_integration\\serverless.yml",
+    "serviceConfigFileName": "serverless.yml",
+    "service": {
+      "service": "ats-integration",
+      "provider": {
+        "name": "aws",
+        "runtime": "python3.10",
+        "region": "ap-south-1",
+        "environment": {
+          "ATS_BASE_URL": "${env:ATS_BASE_URL}",
+          "ATS_API_KEY": "<REDACTED>"
+        }
+      },
+      "functions": {
+        "listJobs": {
+          "handler": "handler.list_jobs",
+          "events": [
+            {
+              "http": {
+                "path": "jobs",
+                "method": "get"
+              }
+            }
+          ]
+        },
+        "addCandidate": {
+          "handler": "handler.add_candidate",
+          "events": [
+            {
+              "http": {
+                "path": "candidates",
+                "method": "post"
+              }
+            }
+          ]
+        },
+        "listApplications": {
+          "handler": "handler.list_applications",
+          "events": [
+            {
+              "http": {
+                "path": "applications",
+                "method": "get"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "provider": {
+      "name": "aws",
+      "runtime": "python3.10",
+      "region": "ap-south-1",
+      "environment": {
+        "ATS_BASE_URL": "${env:ATS_BASE_URL}",
+        "ATS_API_KEY": "<REDACTED>"
+      }
+    },
+    "dashboard": {
+      "isEnabledForService": false,
+      "requiredAuthentication": true,
+      "orgFeaturesInUse": null,
+      "orgObservabilityIntegrations": null,
+      "serviceAppId": null,
+      "serviceProvider": null,
+      "instanceParameters": null
+    },
+    "error": {
+      "message": "Cannot resolve '${env:ATS_BASE_URL}' variable at 'provider.environment.ATS_BASE_URL'. No value is available for this variable, and no default value was provided. Please check your variable definitions or provide a default value.",
+      "stack": "Error: Cannot resolve '${env:ATS_BASE_URL}' variable at 'provider.environment.ATS_BASE_URL'. No value is available for this variable, and no default value was provided. Please check your variable definitions or provide a default value.\n    at _ResolverManager.resolve (file:///C:/Users/Admin/.serverless/releases/4.31.2/package/dist/sf-core.js:925:32358)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async #handlePlaceholderNode (file:///C:/Users/Admin/.serverless/releases/4.31.2/package/dist/sf-core.js:925:30536)\n    at async file:///C:/Users/Admin/.serverless/releases/4.31.2/package/dist/sf-core.js:925:28380\n    at async processNodeAndHandleCompletion (file:///C:/Users/Admin/.serverless/releases/4.31.2/package/dist/sf-core.js:925:16765)",
+      "code": "MISSING_VARIABLE_RESULT"
+    },
+    "serviceRawFile": "service: ats-integration\r\n\r\nprovider:\r\n  name: aws\r\n  runtime: python3.10\r\n  region: ap-south-1\r\n  environment:\r\n    ATS_BASE_URL: ${env:ATS_BASE_URL}\r\n    ATS_API_KEY: ${env:ATS_API_KEY}\r\n\r\nfunctions:\r\n  listJobs:\r\n    handler: handler.list_jobs\r\n    events:\r\n      - http:\r\n          path: jobs\r\n          method: get\r\n\r\n  addCandidate:\r\n    handler: handler.add_candidate\r\n    events:\r\n      - http:\r\n          path: candidates\r\n          method: post\r\n\r\n  listApplications:\r\n    handler: handler.list_applications\r\n    events:\r\n      - http:\r\n          path: applications\r\n          method: get",
+    "command": [
+      "invoke",
+      "local"
+    ],
+    "options": {
+      "function": "hello"
+    },
+    "orgId": "477ff488-3448-4050-8c8e-5f09edfb954a",
+    "orgName": "asarittechnologies",
+    "userId": "NQrlzdW2XKp4P46Sv0",
+    "userName": "asarittechnologies",
+    "serviceProviderAwsCfStackId": null,
+    "serviceProviderAwsCfStackCreated": null,
+    "serviceProviderAwsCfStackUpdated": null,
+    "serviceProviderAwsCfStackStatus": null,
+    "serviceProviderAwsCfStackOutputs": null
+  }
+}

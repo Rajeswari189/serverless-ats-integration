@@ -1,0 +1,31 @@
+service: ats-integration
+
+provider:
+  name: aws
+  runtime: python3.10
+  region: ap-south-1
+  environment:
+    ATS_BASE_URL: ${env:ATS_BASE_URL}
+    ATS_API_KEY: ${env:ATS_API_KEY}
+
+functions:
+  listJobs:
+    handler: handler.list_jobs
+    events:
+      - http:
+          path: jobs
+          method: get
+
+  addCandidate:
+    handler: handler.add_candidate
+    events:
+      - http:
+          path: candidates
+          method: post
+
+  listApplications:
+    handler: handler.list_applications
+    events:
+      - http:
+          path: applications
+          method: get
